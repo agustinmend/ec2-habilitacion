@@ -17,14 +17,14 @@ async def healthz(
 
     try:
         await db.scalar(select(1))
-        checks["postgres"] = "ok"
+        checks["postgres"] = "healthy"
     except Exception:
         checks["postgres"] = "error"
         ok = False
 
-    checks["redis"] = "ok" if redis is not None else "unavailable"
+    checks["redis"] = "healthy" if redis is not None else "unavailable"
 
     if not ok:
         return JSONResponse(status_code=503, content={"status": "error", "checks": checks})
     
-    return {"status": "ok", "checks": checks}
+    return {"status": "healthy", "checks": checks}

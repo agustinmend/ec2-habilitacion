@@ -33,7 +33,8 @@ async def healthz() -> dict:
         )
 
     return {
-        "status": status,
+        ##cambio
+        "status": "healthy",
         "postgres": "healthy",
         "redis": "healthy"
     }

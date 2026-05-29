@@ -83,7 +83,8 @@ services:
       - tickets
 
   frontend-tickets:
-    build: ./tickets
+   ##cambio antes ./tickets
+    build: ./conference
     depends_on:
       postgres:
         condition: service_healthy
